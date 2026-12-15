@@ -3,8 +3,8 @@
 KPV masks mark only the crossing. Without a reference for the rest of the
 frame, the old horizon split taught the head that everything above the
 horizon is Boundary and everything below is Road, which erased Person,
-Vehicle and Vegetation on pedestrian-view photos. This script runs the
-seven-class start checkpoint (gate on, so it can only emit IDs 0-6) over
+Vehicle and Vegetation on pedestrian-view photos. This script runs a Cityscapes-stage checkpoint (gate on, so it can only emit
+Cityscapes-supported PathClear IDs, including Background when present) over
 every KPV frame in the split manifest and saves its argmax at 512x1024 as
 uint8 PNG, with pixels below --threshold softmax confidence set to Ignore
 (255). `kpv_loader.attach_teacher_labels` reads the resulting manifest.
@@ -22,7 +22,7 @@ import tensorflow as tf
 import pathclear_stages  # noqa: F401  (registers ActiveClasses for deserialization)
 from kpv_loader import load_kpv_image, pairs_from_split_manifest
 from pathclear_pipeline import sha256
-from pathclear_taxonomy import IGNORE_LABEL
+from pathclear_taxonomy import CITYSCAPES_SUPPORTED_IDS, IGNORE_LABEL
 
 DEFAULT_TEACHER = Path("/home/nacsi/pathclear_runs/shared_bnd_epoch1_20261006/best.keras")
 DEFAULT_SPLIT_MANIFEST = Path("/home/nacsi/microseg_runs/crosswalk_split.json")
@@ -48,7 +48,10 @@ def main():
     before_hash = sha256(args.teacher)
     model = keras.models.load_model(args.teacher, compile=False)
     if model.layers[-1].name != pathclear_stages.GATE_NAME:
-        raise ValueError("Teacher must be the gated seven-class stage checkpoint.")
+        raise ValueError("Teacher must be a gated Cityscapes-stage checkpoint.")
+    active_ids = tuple(model.get_layer(pathclear_stages.GATE_NAME).active_ids)
+    if active_ids not in (tuple(range(7)), CITYSCAPES_SUPPORTED_IDS):
+        raise ValueError(f"Unexpected Cityscapes teacher classes: {active_ids}")
 
     pairs = []
     for split in ("train", "validation"):

@@ -1,0 +1,29 @@
+{
+  "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000030.jpg",
+  "original_size": [
+    800,
+    400
+  ],
+  "checkpoint": "/mnt/c/Users/ALLAN/dev/PathClear-Model-Pipeline/checkpoints/pathclear_11class/local_only_from_cityscapes_gpu_5ep_20261215/best.keras",
+  "checkpoint_sha256": "6cf1cf8c65b978741826821d99ebfe4dc035db2838119ad10e443d90788cda03",
+  "output_channels": 11,
+  "disabled_class_ids": [
+    7,
+    9
+  ],
+  "predicted_area_percent": {
+    "Road": 32.31964111328125,
+    "Sidewalk": 9.74273681640625,
+    "Person": 3.0858993530273438,
+    "Vehicle": 20.84026336669922,
+    "Boundary": 0.0,
+    "Obstacle": 5.55267333984375,
+    "Vegetation": 15.880203247070312,
+    "Crosswalk": 0.0,
+    "Background": 12.578582763671875
+  },
+  "inference_seconds": 5.29474147399992,
+  "weights_unchanged": true,
+  "accuracy": null,
+  "note": "Unlabeled single-image visualization only; area percentages are not accuracy or confidence."
+}

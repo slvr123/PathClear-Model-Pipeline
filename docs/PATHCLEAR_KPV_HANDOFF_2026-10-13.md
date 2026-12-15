@@ -3,10 +3,16 @@ Status handoff | 13 October 2026 | Prepared for AI continuity and project-group 
 
 > **Update, 18 October 2026: the results below are superseded.** The head-only probe described here has been replaced:
 > - KPV frames are now labelled outside the crossing with the pre-KPV checkpoint's confident predictions (`scripts/make_kpv_teacher_labels.py`, `--teacher-manifest` in the trainer), replacing the horizon split that erased Person/Vehicle/Vegetation on pedestrian-view photos.
-> - The backbone is fine-tuned with BatchNorm frozen (`--unfreeze all --learning-rate 1e-4`). The final checkpoint is fine-tune epoch 9 (`/home/nacsi/pathclear_runs/kpv_ft_final4/best.keras`, backup `checkpoints/kpv_ft_ep9/`): KPV Crosswalk IoU 68.9%, Cityscapes shared-class mIoU 85.4%.
+> - The backbone is fine-tuned with BatchNorm frozen (`--unfreeze all --learning-rate 1e-4`). That historical ten-output checkpoint is fine-tune epoch 9 (`/home/nacsi/pathclear_runs/kpv_ft_final4/best.keras`, backup `checkpoints/kpv_ft_ep9/`): KPV Crosswalk IoU 68.9%, Cityscapes shared-class mIoU 85.4%. It predates PathClear Background (ID 10); use the current 11-class taxonomy for new training.
+> - New KPV runs use Cityscapes mIoU over IDs 0-6 and 10 for checkpoint selection; historical combined scores below used the older all-output Cityscapes metric.
 > - MicroSeg is kept only as the thesis comparison baseline. Current numbers, figures and method: `docs/thesis/MODEL_TRADEOFF_RESULTS.md`.
 > - The mid-run WSL crashes were WSL updating itself (`ERROR_INSTALL_ALREADY_RUNNING`), not the trainer.
 > - Next: a held-out, labelled test set from the deployment camera (CVAT), then on-device TFLite latency.
+>
+> This is a historical 10-class probe record, not the current KPV method or
+> checkpoint. For current 11-class results, local-pilot findings, and next
+> steps, see [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md) and
+> [TRAINING_PIPELINE.md](TRAINING_PIPELINE.md).
 
 ## Purpose of this document
 This handoff records the import of KPV (Kaggle FPVCrosswalk2025) supervision into the Crosswalk class (ID 8) of the ten-class Fast-SCNN PathClear checkpoint. It covers the measured results, the cost to the existing Cityscapes classes, the visual findings, and the operational lessons needed to continue without repeating failed approaches. Read it together with `PATHCLEAR_HANDOFF_2026-09-22.md` (baseline history) and `PATHCLEAR_10CLASS_PREPARATION.md` (class design).

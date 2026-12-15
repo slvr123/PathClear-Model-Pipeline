@@ -1,0 +1,46 @@
+{
+  "xml": "/mnt/c/Users/ALLAN/Downloads/test/annotations.xml",
+  "images_dir": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up",
+  "masks": 1,
+  "class_pixels": {
+    "Road": 24469,
+    "Sidewalk": 37429,
+    "Person": 17984,
+    "Vehicle": 0,
+    "Boundary": 0,
+    "Obstacle": 44257,
+    "Vegetation": 31606,
+    "Stairs": 0,
+    "Crosswalk": 41300,
+    "Uneven Pavement": 23134,
+    "Background": 99821
+  },
+  "ignored_pixels": 0,
+  "ignored_fraction": 0.0,
+  "files": [
+    {
+      "image": "marikina_000030.jpg",
+      "source_image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000030.jpg",
+      "mask": "visuals/marikina_000030_annotation_validation_20261214/converted_mask/marikina_000030.png",
+      "size": [
+        800,
+        400
+      ],
+      "class_pixels": {
+        "Road": 24469,
+        "Sidewalk": 37429,
+        "Person": 17984,
+        "Vehicle": 0,
+        "Boundary": 0,
+        "Obstacle": 44257,
+        "Vegetation": 31606,
+        "Stairs": 0,
+        "Crosswalk": 41300,
+        "Uneven Pavement": 23134,
+        "Background": 99821
+      },
+      "ignored_pixels": 0
+    }
+  ],
+  "split_assignment": "not set; decide splits separately before training"
+}

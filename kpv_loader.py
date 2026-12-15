@@ -1,4 +1,4 @@
-"""Kaggle FPVCrosswalk2025 supervision for the ten-class PathClear head.
+"""Kaggle FPVCrosswalk2025 supervision for the PathClear classifier head.
 
 Geometry matches dataset_loader (512x1024, bilinear RGB resize,
 nearest-neighbor mask resize). Marked mask pixels (>127) become PathClear
@@ -13,16 +13,18 @@ loss. ``horizon_fraction`` of 0.0 labels every unmarked pixel
 ``negative_id``; ``negative_weight`` of 0.0 restores the old contract where
 unmarked pixels are Ignore (255) with zero weight.
 
-Teacher labels (``teacher_path``) replace the horizon split. They are the
-pre-KPV checkpoint's confident argmax over IDs 0-6 (see
+Teacher labels (``teacher_path``) replace the horizon split. They are a
+Cityscapes-stage checkpoint's confident argmax over supported classes,
+including Background (ID 10) when using the current 11-class model (see
 ``scripts/make_kpv_teacher_labels.py``), so unmarked pixels keep a full-scene
-reference: people stay Person and trees stay Vegetation instead of being
-taught as Boundary. Inside the marked crossing, confident teacher Person or
-Vehicle pixels (``TEACHER_OCCLUDER_IDS``) keep the teacher label, because a
-cyclist on a zebra is still a cyclist. Low-confidence teacher pixels (255)
-are ignored.
+reference: people stay Person, trees stay Vegetation, and sky/buildings can
+stay Background instead of being taught as Boundary. Inside the marked
+crossing, confident teacher Person or Vehicle pixels
+(``TEACHER_OCCLUDER_IDS``) keep the teacher label, because a cyclist on a
+zebra is still a cyclist. Low-confidence teacher pixels (255) are ignored.
 """
 import json
+import re
 from pathlib import Path
 
 import tensorflow as tf
@@ -30,7 +32,7 @@ import tensorflow as tf
 from dataset_config import KAGGLE_CROSSWALK_ROOT
 from dataset_loader import IMAGE_HEIGHT, IMAGE_WIDTH
 from pathclear_pipeline import prepare_targets
-from pathclear_taxonomy import IGNORE_LABEL
+from pathclear_taxonomy import IGNORE_LABEL, NUM_CLASSES
 
 CROSSWALK_ID = 8
 HORIZON_ID = 4
@@ -40,6 +42,15 @@ TEACHER_WEIGHT = 0.5
 TEACHER_OCCLUDER_IDS = (2, 3)
 
 AUTOTUNE = tf.data.AUTOTUNE
+
+
+def _canonical_dataset_root(path):
+    """Normalize native Windows and WSL-mounted drive paths for split checks."""
+    value = str(path).replace("\\", "/").rstrip("/")
+    windows_drive = re.match(r"^([a-zA-Z]):/(.*)$", value)
+    if windows_drive:
+        value = f"/mnt/{windows_drive.group(1).lower()}/{windows_drive.group(2)}"
+    return value.casefold()
 
 
 def _unit_interval(name, value):
@@ -100,8 +111,10 @@ def load_kpv_pair(
     teacher_weight = _unit_interval("teacher_weight", teacher_weight)
     horizon_fraction = _unit_interval("horizon_fraction", horizon_fraction)
     for name, value in (("horizon_id", horizon_id), ("negative_id", negative_id)):
-        if not isinstance(value, int) or not 0 <= value <= 9:
-            raise ValueError(f"{name} must be an integer PathClear class ID 0..9.")
+        if not isinstance(value, int) or not 0 <= value < NUM_CLASSES:
+            raise ValueError(
+                f"{name} must be an integer PathClear class ID 0..{NUM_CLASSES - 1}."
+            )
     if horizon_id == negative_id:
         raise ValueError(
             "horizon_id and negative_id must be different classes for the "
@@ -183,7 +196,7 @@ def pairs_from_split_manifest(manifest_path, root=None, split="train", source=No
     if manifest.get("schema_version") != 1:
         raise ValueError(f"Unsupported Crosswalk split manifest: {manifest_path}")
     root = Path(KAGGLE_CROSSWALK_ROOT if root is None else root)
-    if Path(manifest["dataset_root"]).resolve() != root.resolve():
+    if _canonical_dataset_root(manifest["dataset_root"]) != _canonical_dataset_root(root):
         raise ValueError(
             f"Manifest dataset root {manifest['dataset_root']} does not match {root}."
         )
@@ -254,4 +267,3 @@ def make_kpv_dataset(
     dataset = dataset.batch(batch_size)
     dataset = dataset.prefetch(AUTOTUNE)
     return dataset
-

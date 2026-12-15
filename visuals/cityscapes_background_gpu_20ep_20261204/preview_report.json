@@ -1,0 +1,56 @@
+{
+  "checkpoint_sha256": "63b88b4e5833aab73f622a6faefe3ab0e77b16934515a5e7596db1fb0cf4ed1f",
+  "weights_unchanged": true,
+  "samples": [
+    {
+      "city": "frankfurt",
+      "image": "/mnt/c/datasets/cityscapes/leftImg8bit/val/frankfurt/frankfurt_000000_000294_leftImg8bit.png",
+      "mask": "/mnt/c/datasets/cityscapes/gtFine/val/frankfurt/frankfurt_000000_000294_gtFine_labelTrainIds.png",
+      "predicted_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10
+      ],
+      "valid_pixel_accuracy": 0.9291521160968308
+    },
+    {
+      "city": "lindau",
+      "image": "/mnt/c/datasets/cityscapes/leftImg8bit/val/lindau/lindau_000000_000019_leftImg8bit.png",
+      "mask": "/mnt/c/datasets/cityscapes/gtFine/val/lindau/lindau_000000_000019_gtFine_labelTrainIds.png",
+      "predicted_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10
+      ],
+      "valid_pixel_accuracy": 0.9339860488189266
+    },
+    {
+      "city": "munster",
+      "image": "/mnt/c/datasets/cityscapes/leftImg8bit/val/munster/munster_000000_000019_leftImg8bit.png",
+      "mask": "/mnt/c/datasets/cityscapes/gtFine/val/munster/munster_000000_000019_gtFine_labelTrainIds.png",
+      "predicted_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10
+      ],
+      "valid_pixel_accuracy": 0.9269902671617555
+    }
+  ],
+  "selection": "First validation filename in each city; diagnostic examples, not a representative sample.",
+  "warning": "Terrain and void are ignored and excluded from scores. Building and sky use Background in the current taxonomy. No local Philippine accuracy is measured."
+}

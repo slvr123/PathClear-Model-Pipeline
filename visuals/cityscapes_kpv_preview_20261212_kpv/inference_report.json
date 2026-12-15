@@ -1,0 +1,29 @@
+{
+  "image": "/mnt/c/datasets/cityscapes/leftImg8bit/val/frankfurt/frankfurt_000000_000294_leftImg8bit.png",
+  "original_size": [
+    2048,
+    1024
+  ],
+  "checkpoint": "/mnt/c/Users/ALLAN/dev/PathClear-Model-Pipeline/checkpoints/pathclear_11class/cityscapes_kpv_teacher_gpu_10ep_20261212/best.keras",
+  "checkpoint_sha256": "5d66cc674def51f1f04aca47f92d9446b467f664638f422ad0d54ad6573f48bd",
+  "output_channels": 11,
+  "disabled_class_ids": [
+    7,
+    9
+  ],
+  "predicted_area_percent": {
+    "Road": 37.38899230957031,
+    "Sidewalk": 10.597991943359375,
+    "Person": 0.3856658935546875,
+    "Vehicle": 6.914520263671875,
+    "Boundary": 0.0896453857421875,
+    "Obstacle": 1.3986587524414062,
+    "Vegetation": 1.987457275390625,
+    "Crosswalk": 0.412750244140625,
+    "Background": 40.824317932128906
+  },
+  "inference_seconds": 0.9578768869999976,
+  "weights_unchanged": true,
+  "accuracy": null,
+  "note": "Unlabeled single-image visualization only; area percentages are not accuracy or confidence."
+}

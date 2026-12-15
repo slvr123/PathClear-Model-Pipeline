@@ -1,36 +1,49 @@
 # WSL GPU setup
 
-I kept TensorFlow 2.21.0 and the existing Windows `.venv`.
-The GPU detection failure came from the shared-library search path: TensorFlow could not find `libcusolver.so.11`, although the installed library and its dependencies loaded by absolute path.
-Adding the installed cuSOLVER directory to `LD_LIBRARY_PATH` restored GPU detection and a GPU matrix multiplication.
+# WSL GPU setup
 
-I use the separate Linux environment at `/home/asus/venvs/pathclear` through this launcher:
+## Current environment
+
+The current WSL Python environment is `/home/nacsi/venvs/pathclear`, launched
+through `run_wsl.sh`. The GPU used in the latest verified run is an NVIDIA
+GeForce GTX 1050 Ti (compute capability 6.1, 4 GB VRAM). TensorFlow 2.21.0
+detected it, and cuDNN 9.3 loaded during training. A head-only local-training
+smoke test and a five-epoch run completed on this GPU.
+
+## Why TensorFlow may report no GPU
+
+The launcher sets `CUDA_VISIBLE_DEVICES` to `-1` by default to avoid silently
+using an older GPU on workloads that may fail. This means TensorFlow can show
+an empty GPU list even when WSL itself sees the card. A PowerShell environment
+variable may not reach the WSL command as expected; set it inline in the WSL
+command instead.
+
+From the repository root in WSL:
 
 ```bash
-cd /mnt/c/Users/Asus/OneDrive/Desktop/Code/PathClear
-bash run_wsl.sh tests/test_pipeline.py
-bash run_wsl.sh -u train.py
+nvidia-smi -L
+CUDA_VISIBLE_DEVICES=0 ./run_wsl.sh -c \
+  "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"
 ```
 
-The launcher also makes the installed CUDA compiler tools available on `PATH`, enables incremental GPU memory allocation, and defaults to batch size 1.
-These settings apply to the launched process.
-Ordinary Python commands outside the launcher do not receive its library-path fix.
-I installed Matplotlib and Pillow in the Linux environment for the existing loader imports.
+For a training command, keep the same inline prefix:
 
-I retained the 512 x 1024 resolution and the existing model, forward-pass script, and one-batch training logic.
-Windows defaults remain `C:/datasets/cityscapes` and batch size 2.
-Linux defaults to `/mnt/c/datasets/cityscapes`.
-I can override the dataset location with `CITYSCAPES_ROOT` and batch size with `PATHCLEAR_BATCH_SIZE`.
+```bash
+CUDA_VISIBLE_DEVICES=0 ./run_wsl.sh scripts/train_pathclear_local.py \
+  --mode smoke --local-only \
+  --start-checkpoint checkpoints/pathclear_11class/cityscapes_background_gpu_20ep_20261204/best.keras \
+  --output-dir /tmp/pathclear_local_gpu_smoke
+```
 
-This remains a sanity check, not full training or held-out evaluation.
-The existing MeanIoU warning about float weights and integer metric state still needs attention before full training.
+The smoke test verifies more than device enumeration: TensorFlow must create
+the GPU, load cuDNN, complete updates, and pass the script's frozen-layer and
+checkpoint-integrity checks. The GTX 1050 Ti is a 4 GB card; a successful
+head-only run does not guarantee every larger batch or unfrozen-backbone
+workload will fit or be stable. Keep completed experiment output directories
+unique; the trainers refuse to overwrite nonempty run directories.
 
-## Verification on 2026-09-12
-
-I verified all 2,975 training image/mask pairs were found with no missing masks.
-The forward pass produced float32 logits shaped `(1, 512, 1024, 19)`.
-The one-batch training check completed with loss `2.870524`, mIoU `0.016118`, pixel accuracy `0.059429`, and maximum weight change `0.000999990850687027`.
-TensorFlow reported an XLA-compiled CUDA cluster, and an NVIDIA-SMI sample during training showed 36% GPU utilization.
-The detected GPU name is RTX 3050 Ti Laptop GPU with 4 GB VRAM.
-I also checked the Windows loader still imports with its original path and batch size 2.
-File hashes confirmed `fast_scnn.py`, `tests/test_pipeline.py`, and `train.py` stayed unchanged.
+Do not install a Linux NVIDIA display driver inside WSL. WSL GPU access uses
+the Windows NVIDIA driver and the WSL GPU device interface. If `nvidia-smi`
+works in WSL but TensorFlow still reports no GPU after setting the variable
+inside WSL, inspect the runner environment and TensorFlow build before
+reinstalling packages.

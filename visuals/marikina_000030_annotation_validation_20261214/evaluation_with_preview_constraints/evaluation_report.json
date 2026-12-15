@@ -1,0 +1,549 @@
+{
+  "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000030.jpg",
+  "ground_truth_mask": "/mnt/c/Users/ALLAN/dev/PathClear-Model-Pipeline/visuals/marikina_000030_annotation_validation_20261214/converted_mask/marikina_000030.png",
+  "image_size": [
+    800,
+    400
+  ],
+  "disabled_prediction_class_ids": [
+    7,
+    9
+  ],
+  "evaluation_scope": "Single annotated image. Diagnostic only; not a statistically reliable estimate of generalization.",
+  "classes": [
+    "Road",
+    "Sidewalk",
+    "Person",
+    "Vehicle",
+    "Boundary",
+    "Obstacle",
+    "Vegetation",
+    "Stairs",
+    "Crosswalk",
+    "Uneven Pavement",
+    "Background"
+  ],
+  "class_colors_rgb": [
+    [
+      128,
+      64,
+      128
+    ],
+    [
+      244,
+      35,
+      232
+    ],
+    [
+      220,
+      20,
+      60
+    ],
+    [
+      0,
+      90,
+      220
+    ],
+    [
+      130,
+      110,
+      80
+    ],
+    [
+      255,
+      170,
+      0
+    ],
+    [
+      65,
+      155,
+      60
+    ],
+    [
+      0,
+      205,
+      205
+    ],
+    [
+      255,
+      255,
+      100
+    ],
+    [
+      180,
+      95,
+      20
+    ],
+    [
+      110,
+      110,
+      110
+    ]
+  ],
+  "models": {
+    "KPV": {
+      "prediction": "/mnt/c/Users/ALLAN/dev/PathClear-Model-Pipeline/visuals/marikina_000030_before_local_20261212/prediction_ids_512x1024.png",
+      "valid_pixels": 320000,
+      "ignored_pixels": 0,
+      "pixel_accuracy": 0.19493125,
+      "mean_iou_ground_truth_supported_classes": 0.08082276323750295,
+      "mean_iou_all_classes_with_nonzero_union": 0.07184245621111374,
+      "per_class": {
+        "Road": {
+          "target_pixels": 24469,
+          "predicted_pixels": 18966,
+          "intersection_over_union": 0.015809537173460557,
+          "precision": 0.03564272909416851,
+          "recall": 0.02762679308512812
+        },
+        "Sidewalk": {
+          "target_pixels": 37429,
+          "predicted_pixels": 126,
+          "intersection_over_union": 0.00315196196276411,
+          "precision": 0.9365079365079365,
+          "recall": 0.0031526356568436237
+        },
+        "Person": {
+          "target_pixels": 17984,
+          "predicted_pixels": 8263,
+          "intersection_over_union": 0.03927935062363888,
+          "precision": 0.12005324942514825,
+          "recall": 0.05516014234875445
+        },
+        "Vehicle": {
+          "target_pixels": 0,
+          "predicted_pixels": 63219,
+          "intersection_over_union": 0.0,
+          "precision": 0.0,
+          "recall": null
+        },
+        "Boundary": {
+          "target_pixels": 0,
+          "predicted_pixels": 0,
+          "intersection_over_union": null,
+          "precision": null,
+          "recall": null
+        },
+        "Obstacle": {
+          "target_pixels": 44257,
+          "predicted_pixels": 9596,
+          "intersection_over_union": 0.001972203099707891,
+          "precision": 0.011046269278866195,
+          "recall": 0.0023951013399010324
+        },
+        "Vegetation": {
+          "target_pixels": 31606,
+          "predicted_pixels": 11043,
+          "intersection_over_union": 0.22801612438813706,
+          "precision": 0.7171058589151499,
+          "recall": 0.25055369233689806
+        },
+        "Stairs": {
+          "target_pixels": 0,
+          "predicted_pixels": 0,
+          "intersection_over_union": null,
+          "precision": null,
+          "recall": null
+        },
+        "Crosswalk": {
+          "target_pixels": 41300,
+          "predicted_pixels": 182496,
+          "intersection_over_union": 0.17082409073787302,
+          "precision": 0.17891899000526038,
+          "recall": 0.7906053268765133
+        },
+        "Uneven Pavement": {
+          "target_pixels": 23134,
+          "predicted_pixels": 0,
+          "intersection_over_union": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "Background": {
+          "target_pixels": 99821,
+          "predicted_pixels": 26291,
+          "intersection_over_union": 0.18752883791444203,
+          "precision": 0.7574835495036324,
+          "recall": 0.19950711774075594
+        }
+      },
+      "confusion_matrix": [
+        [
+          676,
+          0,
+          0,
+          47,
+          0,
+          0,
+          0,
+          0,
+          23746,
+          0,
+          0
+        ],
+        [
+          6528,
+          118,
+          88,
+          104,
+          0,
+          0,
+          0,
+          0,
+          30138,
+          0,
+          453
+        ],
+        [
+          26,
+          8,
+          992,
+          7858,
+          0,
+          3830,
+          14,
+          0,
+          4876,
+          0,
+          380
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          6445,
+          16586,
+          0,
+          106,
+          2370,
+          0,
+          16328,
+          0,
+          2419
+        ],
+        [
+          0,
+          0,
+          0,
+          1259,
+          0,
+          0,
+          7919,
+          0,
+          19757,
+          0,
+          2671
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8635,
+          0,
+          5,
+          8,
+          0,
+          0,
+          0,
+          0,
+          32652,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          41,
+          240,
+          0,
+          0,
+          0,
+          0,
+          22400,
+          0,
+          453
+        ],
+        [
+          3098,
+          0,
+          692,
+          37117,
+          0,
+          5660,
+          740,
+          0,
+          32599,
+          0,
+          19915
+        ]
+      ]
+    },
+    "LocalPilot": {
+      "prediction": "/mnt/c/Users/ALLAN/dev/PathClear-Model-Pipeline/visuals/marikina_000030_after_local_20261212/prediction_ids_512x1024.png",
+      "valid_pixels": 320000,
+      "ignored_pixels": 0,
+      "pixel_accuracy": 0.211990625,
+      "mean_iou_ground_truth_supported_classes": 0.11426925415479355,
+      "mean_iou_all_classes_with_nonzero_union": 0.10157267035981649,
+      "per_class": {
+        "Road": {
+          "target_pixels": 24469,
+          "predicted_pixels": 49297,
+          "intersection_over_union": 0.05387527680548611,
+          "precision": 0.07649552711118324,
+          "recall": 0.15411336793493807
+        },
+        "Sidewalk": {
+          "target_pixels": 37429,
+          "predicted_pixels": 7893,
+          "intersection_over_union": 0.08910462825010813,
+          "precision": 0.4697833523375142,
+          "recall": 0.0990675679286115
+        },
+        "Person": {
+          "target_pixels": 17984,
+          "predicted_pixels": 7554,
+          "intersection_over_union": 0.03657101108089459,
+          "precision": 0.11927455652634365,
+          "recall": 0.05010008896797153
+        },
+        "Vehicle": {
+          "target_pixels": 0,
+          "predicted_pixels": 62906,
+          "intersection_over_union": 0.0,
+          "precision": 0.0,
+          "recall": null
+        },
+        "Boundary": {
+          "target_pixels": 0,
+          "predicted_pixels": 0,
+          "intersection_over_union": null,
+          "precision": null,
+          "recall": null
+        },
+        "Obstacle": {
+          "target_pixels": 44257,
+          "predicted_pixels": 11773,
+          "intersection_over_union": 0.0032947749167353078,
+          "precision": 0.015628981567994565,
+          "recall": 0.004157534401337641
+        },
+        "Vegetation": {
+          "target_pixels": 31606,
+          "predicted_pixels": 25166,
+          "intersection_over_union": 0.3713374719196116,
+          "precision": 0.6108638639434157,
+          "recall": 0.48639498829336203
+        },
+        "Stairs": {
+          "target_pixels": 0,
+          "predicted_pixels": 0,
+          "intersection_over_union": null,
+          "precision": null,
+          "recall": null
+        },
+        "Crosswalk": {
+          "target_pixels": 41300,
+          "predicted_pixels": 125089,
+          "intersection_over_union": 0.1400098661222029,
+          "precision": 0.16336368505623997,
+          "recall": 0.49479418886198545
+        },
+        "Uneven Pavement": {
+          "target_pixels": 23134,
+          "predicted_pixels": 0,
+          "intersection_over_union": 0.0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "Background": {
+          "target_pixels": 99821,
+          "predicted_pixels": 30322,
+          "intersection_over_union": 0.21996100414330977,
+          "precision": 0.7738605632873821,
+          "recall": 0.2350707766902756
+        }
+      },
+      "confusion_matrix": [
+        [
+          3771,
+          115,
+          0,
+          93,
+          0,
+          0,
+          0,
+          0,
+          20490,
+          0,
+          0
+        ],
+        [
+          19528,
+          3708,
+          61,
+          136,
+          0,
+          0,
+          0,
+          0,
+          13527,
+          0,
+          469
+        ],
+        [
+          153,
+          1330,
+          901,
+          7368,
+          0,
+          4655,
+          50,
+          0,
+          3143,
+          0,
+          384
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          321,
+          1504,
+          5809,
+          16580,
+          0,
+          184,
+          6968,
+          0,
+          10292,
+          0,
+          2599
+        ],
+        [
+          0,
+          0,
+          5,
+          1145,
+          0,
+          26,
+          15373,
+          0,
+          12177,
+          0,
+          2880
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          20516,
+          0,
+          5,
+          344,
+          0,
+          0,
+          0,
+          0,
+          20435,
+          0,
+          0
+        ],
+        [
+          1036,
+          1232,
+          52,
+          314,
+          0,
+          0,
+          0,
+          0,
+          19975,
+          0,
+          525
+        ],
+        [
+          3972,
+          4,
+          721,
+          36926,
+          0,
+          6908,
+          2775,
+          0,
+          25050,
+          0,
+          23465
+        ]
+      ]
+    }
+  }
+}

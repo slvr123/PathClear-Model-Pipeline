@@ -1,5 +1,10 @@
 # PathClear handoff: CVAT masks and ignore label (2026-10-20)
 
+> Historical handoff. Its 10-class IDs, code TODOs, and CVAT workflow notes may
+> be superseded by later changes. Use [the current handoff](CURRENT_HANDOFF.md),
+> [current taxonomy](../pathclear_taxonomy.py), and
+> [annotation guide](PATHCLEAR_ANNOTATION_GUIDE.md) for active decisions.
+
 ## Confirmed in the code
 - `IGNORE_LABEL = 255` (`pathclear_taxonomy.py`, `configs/pathclear_classes.yaml`).
 - `pathclear_pipeline.prepare_targets()`: IDs 0-9 get weight 1, 255 gets weight 0; asserts masks contain only 0-9 or 255.

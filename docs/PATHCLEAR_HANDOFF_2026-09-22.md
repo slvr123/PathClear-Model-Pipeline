@@ -1,6 +1,11 @@
 # PathClear: progress and next steps
 Status handoff | 22 September 2026 | Prepared for my project group and AI continuity
 
+> Historical handoff. Its baseline and project-planning notes remain useful
+> context, but its model status, paths, and "next" actions are superseded. Start
+> with [the current handoff](CURRENT_HANDOFF.md) and
+> [current experiment record](TRAINING_PIPELINE.md).
+
 ## Current position
 I have completed the 20-epoch Cityscapes baseline, evaluated its best checkpoint, and inspected its predictions on five supplied Philippine street photographs from the internet.
 I am keeping epoch 19 frozen as the reference while preparing local data collection and moving-obstacle integration.

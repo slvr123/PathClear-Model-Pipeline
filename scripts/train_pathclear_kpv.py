@@ -1,9 +1,8 @@
-"""Train the ten-class PathClear head with Cityscapes + KPV Crosswalk mix.
+"""Train the eleven-class PathClear head with Cityscapes + KPV Crosswalk mix.
 
-Starts from the shared-Boundary adaptation checkpoint (7-active gate),
-removes the gate via enable_local_classes, and trains the classifier head
-only (frozen features -- the fast probe for whether frozen epoch-19
-features can represent stripes). Cityscapes and KPV streams are sampled at
+Starts from the current 11-output Cityscapes checkpoint (IDs 0-6 and 10
+active), removes its gate via enable_local_classes, and trains the classifier
+head only by default. Cityscapes and KPV streams are sampled at
 a controlled ratio; every branch repeats during training so the realised
 mix cannot drift with steps_per_epoch. Checkpoints on harmonic_flood:
 harmonic mean of Cityscapes val mIoU and KPV full-frame val IoU, minus a
@@ -12,8 +11,8 @@ With --teacher-manifest, unmarked KPV training pixels take teacher labels
 (see scripts/make_kpv_teacher_labels.py) instead of the horizon split.
 With --unfreeze all, every layer except BatchNorm trains at
 --learning-rate; BatchNorm stays in inference mode because batch-1
-statistics would corrupt it. A start checkpoint that is already ungated
-(ten raw logits, e.g. a previous KPV run) is used as is.
+statistics would corrupt it. A start checkpoint must expose all eleven raw logits, either directly or
+after removing its Cityscapes gate.
 Refuses to overwrite a nonempty output dir; CPU requires --allow-cpu.
 """
 import argparse
@@ -176,10 +175,45 @@ class KpvFullFrameMetrics(keras.callbacks.Callback):
               f"true_frac={marked / total:.4f}", flush=True)
 
 
+class CityscapesSupportedMetrics(keras.callbacks.Callback):
+    """Measure Cityscapes mIoU only over the classes supervised there."""
+
+    NAME = "val_cityscapes_supported_mean_iou"
+
+    def __init__(self):
+        super().__init__()
+
+    def on_epoch_end(self, epoch, logs=None):
+        if logs is None:
+            raise RuntimeError("Cityscapes metrics require the epoch validation logs.")
+        confusion = None
+        for container in self.model.metrics:
+            for metric in getattr(container, "metrics", []):
+                if metric.name == "mean_iou":
+                    confusion = metric.total_cm.numpy()
+                    break
+            if confusion is not None:
+                break
+        if confusion is None:
+            raise RuntimeError("Cityscapes MeanIoU confusion matrix is unavailable.")
+        ious = []
+        for class_id in CITYSCAPES_SUPPORTED_IDS:
+            true_pixels = confusion[class_id].sum()
+            predicted_pixels = confusion[:, class_id].sum()
+            true_positive = confusion[class_id, class_id]
+            union = true_pixels + predicted_pixels - true_positive
+            if union:
+                ious.append(true_positive / union)
+        if not ious:
+            raise RuntimeError("No Cityscapes-supported class has validation support.")
+        logs[self.NAME] = float(np.mean(ious))
+        print(f"Cityscapes supported-class mIoU: {logs[self.NAME]:.4f}", flush=True)
+
+
 class HarmonicFloodScore(keras.callbacks.Callback):
     """Combined checkpoint score: harmonic mean minus a flood penalty.
 
-    score = H(w, city_miou, kpv_iou) - flood_weight * excess, where
+    score = H(w, city_supported_miou, kpv_iou) - flood_weight * excess, where
     excess = max(0, pred_fraction / true_fraction - tolerance). The deadband
     (tolerance=2.0) means healthy runs pay nothing; only floods are charged.
     Must run after KpvFullFrameMetrics so the val_kpv_* logs exist.
@@ -202,11 +236,18 @@ class HarmonicFloodScore(keras.callbacks.Callback):
         return 1.0 / (w / city + (1.0 - w) / kpv)
 
     def on_epoch_end(self, epoch, logs=None):
-        logs = logs or {}
-        city = float(logs.get("val_mean_iou") or 0.0)
-        kpv = float(logs.get("val_kpv_iou") or 0.0)
-        pred = float(logs.get("val_kpv_pred_fraction") or 0.0)
-        true = float(logs.get("val_kpv_true_fraction") or 0.0)
+        required = (
+            CityscapesSupportedMetrics.NAME,
+            "val_kpv_iou",
+            "val_kpv_pred_fraction",
+            "val_kpv_true_fraction",
+        )
+        if logs is None or any(key not in logs for key in required):
+            raise RuntimeError("Combined checkpoint score is missing required validation metrics.")
+        city = float(logs[CityscapesSupportedMetrics.NAME])
+        kpv = float(logs["val_kpv_iou"])
+        pred = float(logs["val_kpv_pred_fraction"])
+        true = float(logs["val_kpv_true_fraction"])
         excess = 0.0
         if true > 0:
             excess = max(0.0, pred / true - self.flood_tolerance)
@@ -234,12 +275,17 @@ def run(args, output):
     staged = keras.models.load_model(args.start_checkpoint, compile=False)
     if any(layer.name == GATE_NAME for layer in staged.layers):
         model = enable_local_classes(staged)
-        print("Gate removed: 10 raw logits (0..9, incl. slot 8 Crosswalk).", flush=True)
+        print(f"Gate removed: {NUM_CLASSES} raw logits.", flush=True)
     elif staged.output_shape[-1] == NUM_CLASSES:
         model = staged
-        print("Start checkpoint already ungated: 10 raw logits.", flush=True)
+        print(f"Start checkpoint already ungated: {NUM_CLASSES} raw logits.", flush=True)
     else:
         raise ValueError(f"Unexpected start checkpoint output {staged.output_shape}.")
+    if model.output_shape[-1] != NUM_CLASSES:
+        raise ValueError(
+            f"KPV training requires the current {NUM_CLASSES}-output PathClear model; "
+            f"got {model.output_shape}."
+        )
     if args.unfreeze == "all":
         for layer in model.layers:
             layer.trainable = not isinstance(layer, keras.layers.BatchNormalization)
@@ -295,7 +341,8 @@ def run(args, output):
     checks = Checks(output, steps * epochs)
     kpv_metrics = KpvFullFrameMetrics(kpv_val_ds)
     score = HarmonicFloodScore(cityscapes_weight=args.cityscapes_weight)
-    callbacks = [kpv_metrics, score, checks,
+    cityscapes_metrics = CityscapesSupportedMetrics()
+    callbacks = [kpv_metrics, cityscapes_metrics, score, checks,
                  keras.callbacks.ModelCheckpoint(
                      output / "best.keras", monitor=HarmonicFloodScore.NAME,
                      mode="max", save_best_only=True),
@@ -322,13 +369,14 @@ def run(args, output):
         "learning_rate": args.learning_rate,
         "cityscapes_weight": args.cityscapes_weight,
         "checkpoint_metric": HarmonicFloodScore.NAME,
+        "cityscapes_checkpoint_metric": CityscapesSupportedMetrics.NAME,
         "max_head_change": getattr(checks, "max_head_change", None),
         "final_metrics": {k: float(v[-1]) for k, v in history.history.items()},
         "best_checkpoint": str(output / "best.keras"),
         "checkpoint_sha256": sha256(output / "best.keras"),
-        "note": ("Ten-class Cityscapes+KPV head-only probe. Slots 7/9 unsupervised."
+        "note": ("Eleven-class Cityscapes+KPV head-only probe. Slots 7/9 unsupervised."
                  if args.unfreeze == "none" else
-                 "Ten-class Cityscapes+KPV fine-tune, BatchNorm frozen. "
+                 "Eleven-class Cityscapes+KPV fine-tune, BatchNorm frozen. "
                  "Slots 7/9 unsupervised."),
     }
     write_json(output / "result.json", report)
@@ -384,6 +432,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-

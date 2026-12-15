@@ -124,6 +124,16 @@ class ManifestTest(unittest.TestCase):
         val = pairs_from_split_manifest(path, root=root, split="validation")
         self.assertEqual(len(val), 1)
 
+    def test_reads_windows_manifest_for_wsl_mounted_drive_root(self):
+        # This checks the cross-platform canonical root comparison without
+        # depending on the host's WSL mount being present.
+        from kpv_loader import _canonical_dataset_root
+
+        self.assertEqual(
+            _canonical_dataset_root(r"C:\datasets\crosswalks"),
+            _canonical_dataset_root("/mnt/c/datasets/crosswalks"),
+        )
+
     def test_rejects_bad_source_and_root(self):
         tmp = Path(tempfile.mkdtemp())
         root = tmp / "kw"

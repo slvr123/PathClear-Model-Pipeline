@@ -1,5 +1,11 @@
 # Cityscapes training
 
+> Historical training guide for the original 19-class workflow and earlier
+> adaptation stages. Later eleven-class Cityscapes/KPV/local experiments are
+> recorded in [the current handoff](CURRENT_HANDOFF.md) and
+> [training-pipeline log](TRAINING_PIPELINE.md). Commands and checkpoints in
+> this document remain historical unless explicitly confirmed by those pages.
+
 I preserved the Fast-SCNN architecture, raw logits, 512 x 1024 resolution, Windows environment, and WSL GPU launcher.
 I use the existing loader's batch-size default, with an optional `--batch-size` override passed directly to `make_dataset`.
 The WSL launcher defaults to batch size 1; Windows retains batch size 2.
@@ -122,7 +128,7 @@ I have not implemented a local-data training command or started local training i
 After discussing the missing classes, I authorized a separate three-batch smoke check followed by one full Cityscapes epoch if the checks pass.
 I keep the original 19-class baseline and its training command unchanged.
 I use `scripts/train_pathclear_cityscapes.py` for this new stage.
-It always runs exactly one epoch; smoke mode contains only three training images and two validation images.
+In this archived 2026-09-29 experiment, full mode ran exactly one epoch; smoke mode contained only three training images and two validation images. The current eleven-class trainer supports multi-epoch runs; see [TRAINING_PIPELINE.md](TRAINING_PIPELINE.md).
 Full mode uses all 2,975 training images and 500 validation images, at batch size 1.
 Each run starts fresh from the original feature weights and a newly initialized classifier; the smoke model is not resumed into the full run.
 
@@ -136,7 +142,7 @@ These seven-class scores are not directly comparable to the original 19-class ba
 ```powershell
 wsl -d Ubuntu -- bash ./run_wsl.sh -m unittest -v test_pathclear_stages test_pathclear_pipeline test_training_metrics
 wsl -d Ubuntu -- bash ./run_wsl.sh -u scripts/train_pathclear_cityscapes.py --mode smoke --output-dir checkpoints/pathclear_10class/cityscapes_smoke_2026-09-29
-wsl -d Ubuntu -- bash ./run_wsl.sh -u scripts/train_pathclear_cityscapes.py --mode full --output-dir checkpoints/pathclear_10class/cityscapes_1epoch_2026-09-29
+wsl -d Ubuntu -- bash ./run_wsl.sh -u scripts/train_pathclear_cityscapes.py --mode full --epochs 1 --output-dir checkpoints/pathclear_10class/cityscapes_1epoch_2026-09-29
 ```
 
 I refuse to overwrite a nonempty experiment directory or write inside the original baseline experiment.

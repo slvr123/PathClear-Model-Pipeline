@@ -4,7 +4,11 @@
 > It is not deployed.
 
 I use Fast-SCNN for semantic segmentation and keep the TinyML experiment separate.
-The 19-class Cityscapes baseline, ten-class adaptation, local-label validation, and TFLite tools share the core modules below.
+The original 19-class Cityscapes baseline, eleven-class PathClear adaptation, and local-label experiments are recorded separately.
+
+## Current handoff
+
+Start with [the current PathClear handoff](docs/CURRENT_HANDOFF.md) for the active checkpoints, local-pilot findings, unresolved annotation decisions, and next steps. [The training-pipeline record](docs/TRAINING_PIPELINE.md) contains experiment details. Earlier dated handoffs are historical and may describe superseded class counts, checkpoints, machines, or plans.
 
 ```text
 PathClear/
@@ -49,5 +53,5 @@ I follow the [local dataset plan](docs/LOCAL_DATASET_PLAN.md) and [annotation gu
 The FOMO pipeline lives on the `tinyml-fomo` branch, starting from [tinyml/fomo/README.md](https://github.com/slvr123/PathClear-Model-Pipeline/blob/tinyml-fomo/tinyml/fomo/README.md).
 The separate [MicroSeg custom CNN plan](docs/MICROSEG_CUSTOM_CNN_PLAN.md) describes one four-class lightweight segmentation model trained from Cityscapes and Kaggle Crosswalk batches. The [MicroSeg onboarding handoff](docs/MICROSEG_ONBOARDING.md) summarizes the current status and next decisions. A fresh five-epoch GroupNormalization pilot no longer produced all-Non-walkable inference predictions: Cityscapes validation reached 0.313 four-class mean IoU, while held-out positive-only Crosswalk recall peaked at 92.6% and ended at 76.0%. The Crosswalk metric cannot measure false positives because unmarked KPV pixels are ignored; Boundary IoU is also still low. MicroSeg uses GroupNormalization, while Fast-SCNN retains its BatchNormalization behavior. Do not scale training until Boundary semantics and Crosswalk-negative validation are addressed. The pipeline supports sparse, reviewed Cityscapes ignore masks; use `scripts.select_cityscapes_candidates` to rank possible scenes and the [annotation guide](docs/MICROSEG_CITYSCAPES_ANNOTATION.md) with `scripts.annotate_cityscapes_ignore` to verify them. A 50-image audit of the original rejected queue found 14 missed crossings, prompting an adaptive-contrast/transverse-band selector revision. The revised queue has 1,127 new training candidates after carrying prior review progress. Deployment is not implemented.
 
-I leave checkpoints, archived deployment sources, datasets, and generated outputs in their existing locations.
-This reorganization does not authorize additional training.
+I keep checkpoints, datasets, and generated outputs outside version control.
+No checkpoint is approved for deployment; I use the current handoff to distinguish completed experiments from proposed next work.

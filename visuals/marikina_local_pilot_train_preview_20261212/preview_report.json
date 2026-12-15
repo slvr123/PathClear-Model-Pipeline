@@ -1,0 +1,251 @@
+{
+  "checkpoint": "/mnt/c/Users/ALLAN/dev/PathClear-Model-Pipeline/checkpoints/pathclear_11class/local_pilot_gpu_5ep_20261212/best.keras",
+  "checkpoint_sha256": "9307cdbe102e53a58a552efdb6335814fd04dd130f64ebdcdbaf910cf62894c9",
+  "weights_unchanged": true,
+  "sample_count": 25,
+  "disabled_class_ids": [
+    9
+  ],
+  "samples": [
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000000.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000000.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.009078125
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000001.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000001.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.001265625
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000002.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000002.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.007078125
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000003.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000003.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.00031875
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000004.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000004.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.003759375
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000005.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000005.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.003734375
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000006.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000006.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.015115625
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000007.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000007.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.02146875
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000009.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000009.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.017828125
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000010.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000010.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.003509375
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000011.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000011.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.026384375
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000012.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000012.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.00375625
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000014.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000014.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.0307875
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000015.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000015.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.002365625
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000018.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000018.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.03378125
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000019.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000019.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.09435
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000020.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000020.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.008496875
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000021.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000021.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.007171875
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000022.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000022.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.022325
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000023.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000023.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.008471875
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000024.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000024.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.01035625
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000025.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000025.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.0108
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000026.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000026.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.030209375
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000028.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000028.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.003221875
+    },
+    {
+      "image": "/mnt/c/datasets/local-annotated/marikina-annotated/marikina-up/marikina_000029.jpg",
+      "mask": "/mnt/c/datasets/local-annotated/marikina-annotated/pathclear_masks/marikina_000029.png",
+      "size": [
+        800,
+        400
+      ],
+      "ignored_pixel_fraction": 0.0
+    }
+  ],
+  "elapsed_seconds": 12.789530657,
+  "evaluation_scope": "Training-image visualization only. These images were used for fine-tuning; predictions are in-sample and are not an independent accuracy estimate.",
+  "class_names": [
+    "Road",
+    "Sidewalk",
+    "Person",
+    "Vehicle",
+    "Boundary",
+    "Obstacle",
+    "Vegetation",
+    "Stairs",
+    "Crosswalk",
+    "Uneven Pavement",
+    "Background"
+  ]
+}

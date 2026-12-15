@@ -22,8 +22,8 @@ classes:
     cityscapes_train_ids: [13, 14, 15, 16, 17, 18]
   - id: 4
     name: Boundary
-    description: Buildings, walls, and fences; shared lateral anchor for shorelining.
-    cityscapes_train_ids: [2, 3, 4]
+    description: Walls and fences; shared lateral anchor for shorelining.
+    cityscapes_train_ids: [3, 4]
   - id: 5
     name: Obstacle
     description: Poles, traffic lights, and signs; local obstacles need annotation.
@@ -44,3 +44,7 @@ classes:
     name: Uneven pavement
     description: Surface defects requiring local supervision.
     cityscapes_train_ids: []
+  - id: 10
+    name: Background
+    description: Cityscapes buildings and sky; not a catch-all for unknown pixels.
+    cityscapes_train_ids: [2, 10]

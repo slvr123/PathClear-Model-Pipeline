@@ -1,0 +1,29 @@
+{
+  "image": "/mnt/c/datasets/local/Espana_Split/Validation/dataset_espanya_000044.jpg",
+  "original_size": [
+    800,
+    400
+  ],
+  "checkpoint": "/mnt/c/Users/ALLAN/dev/PathClear-Model-Pipeline/checkpoints/pathclear_11class/local_pilot_gpu_5ep_20261212/best.keras",
+  "checkpoint_sha256": "9307cdbe102e53a58a552efdb6335814fd04dd130f64ebdcdbaf910cf62894c9",
+  "output_channels": 11,
+  "disabled_class_ids": [
+    7,
+    9
+  ],
+  "predicted_area_percent": {
+    "Road": 15.9271240234375,
+    "Sidewalk": 1.2327194213867188,
+    "Person": 0.20999908447265625,
+    "Vehicle": 3.2138824462890625,
+    "Boundary": 0.000762939453125,
+    "Obstacle": 2.3029327392578125,
+    "Vegetation": 6.1382293701171875,
+    "Crosswalk": 53.04546356201172,
+    "Background": 17.92888641357422
+  },
+  "inference_seconds": 4.21688395000001,
+  "weights_unchanged": true,
+  "accuracy": null,
+  "note": "Unlabeled single-image visualization only; area percentages are not accuracy or confidence."
+}

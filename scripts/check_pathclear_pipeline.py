@@ -14,7 +14,14 @@ from matplotlib.patches import Patch
 
 from dataset_loader import collect_pairs
 from pathclear_pipeline import BASELINE, load_cityscapes_pair, sha256, transfer_baseline, compile_pathclear
-from pathclear_taxonomy import CLASS_NAMES, COLORS, IGNORE_LABEL, colorize, remap_cityscapes_train_ids
+from pathclear_taxonomy import (
+    CLASS_NAMES,
+    COLORS,
+    IGNORE_COLOR,
+    IGNORE_LABEL,
+    colorize,
+    remap_cityscapes_train_ids,
+)
 
 
 def main():
@@ -72,7 +79,7 @@ def main():
         ax.set_title(title)
         ax.axis("off")
     handles = [Patch(color=COLORS[i] / 255, label=f"{i}: {name}") for i, name in enumerate(CLASS_NAMES)]
-    handles.append(Patch(color="black", label="255: Ignore"))
+    handles.append(Patch(color=IGNORE_COLOR / 255, label="255: Ignore"))
     fig.legend(handles=handles, loc="lower center", ncol=6)
     fig.suptitle("PathClear mapping check | Cityscapes provides no labels for classes 7, 8, 9")
     fig.subplots_adjust(left=0.01, right=0.99, top=0.87, bottom=0.19, wspace=0.03)

@@ -1,5 +1,10 @@
 # PathClear ten-class preparation
 
+> Historical preparation report. The taxonomy and training state have since
+> advanced to eleven classes, and local training has been completed. Use
+> [the current handoff](CURRENT_HANDOFF.md) and
+> [training-pipeline record](TRAINING_PIPELINE.md) for current status.
+
 Date: 2026-09-29.
 Status: preparation and sanity checks complete; local data collection and training remain pending.
 Historical scope: this report describes the preparation stage before any adaptation training.

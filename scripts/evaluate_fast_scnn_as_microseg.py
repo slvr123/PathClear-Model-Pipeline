@@ -1,7 +1,7 @@
 """Evaluate a Fast-SCNN checkpoint remapped onto MicroSeg classes.
 
 No training happens here. Accepts either a 19-class Cityscapes baseline or a
-ten-class PathClear checkpoint at 512x1024; argmax predictions are remapped to
+ten- or eleven-class PathClear checkpoint at 512x1024; argmax predictions are remapped to
 the four MicroSeg IDs (19-class goes through the PathClear taxonomy first)
 and scored against the same Cityscapes validation masks MicroSeg uses.
 Classes neither model predicts (Person, Vehicle, Obstacle, Vegetation,
@@ -111,12 +111,13 @@ def main(argv=None):
         predict_to_microseg = lambda ids: remap_cityscapes_ids(
             remap_cityscapes_train_ids(ids)
         )
-    elif head_classes == PATHCLEAR_NUM_CLASSES:
-        head_kind = "pathclear-10"
+    elif head_classes in (PATHCLEAR_NUM_CLASSES - 1, PATHCLEAR_NUM_CLASSES):
+        head_kind = f"pathclear-{head_classes}"
         predict_to_microseg = remap_pathclear_ids
     else:
         raise ValueError(
-            f"Expected a 19-class baseline or ten-class PathClear head, "
+            f"Expected a 19-class baseline or {PATHCLEAR_NUM_CLASSES - 1}-/"
+            f"{PATHCLEAR_NUM_CLASSES}-class PathClear head, "
             f"got {model.output_shape}."
         )
     try:
@@ -195,4 +196,3 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
-

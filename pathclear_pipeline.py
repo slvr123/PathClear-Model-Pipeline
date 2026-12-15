@@ -35,7 +35,7 @@ def prepare_targets(mask):
     valid = (mask >= 0) & (mask < NUM_CLASSES)
     tf.debugging.assert_equal(
         tf.reduce_all(valid | (mask == IGNORE_LABEL)), True,
-        message="PathClear masks must contain only 0..9 or 255",
+        message=f"PathClear masks must contain only 0..{NUM_CLASSES - 1} or {IGNORE_LABEL}",
     )
     return tf.where(valid, mask, 0), tf.cast(valid, tf.float32)
 
@@ -61,11 +61,12 @@ def compile_pathclear(model, learning_rate=0.001):
     model.compile(
         optimizer=keras.optimizers.Adam(learning_rate=learning_rate),
         loss=make_loss(), weighted_metrics=make_metrics(NUM_CLASSES),
+        jit_compile=False,
     )
 
 
 def transfer_baseline(checkpoint=BASELINE):
-    """Strict name/shape transfer, with a fresh 10-channel classifier.
+    """Strict name/shape transfer, with a fresh PathClear classifier.
 
     All reused layers are frozen, including BatchNorm, for a future initial
     classifier-training stage. No optimizer state is transferred.
@@ -89,10 +90,13 @@ def transfer_baseline(checkpoint=BASELINE):
         original, current = old.get_weights(), layer.get_weights()
         old_shapes, new_shapes = [list(w.shape) for w in original], [list(w.shape) for w in current]
         if layer.name == "classifier_logits":
-            if old_shapes != [[1, 1, 128, 19], [19]] or new_shapes != [[1, 1, 128, 10], [10]]:
+            if old_shapes != [[1, 1, 128, 19], [19]] or new_shapes != [
+                [1, 1, 128, NUM_CLASSES], [NUM_CLASSES]
+            ]:
                 raise ValueError("Unexpected classifier structure; review transfer explicitly.")
             reinitialized.append({"name": layer.name, "source_shapes": old_shapes,
-                                  "target_shapes": new_shapes, "reason": "19 outputs replaced by 10; fresh classifier"})
+                                  "target_shapes": new_shapes,
+                                  "reason": f"19 outputs replaced by {NUM_CLASSES}; fresh classifier"})
             continue
         if old_shapes != new_shapes:
             raise ValueError(f"Unexpected weight mismatch: {layer.name}: {old_shapes} vs {new_shapes}")

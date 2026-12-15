@@ -6,6 +6,11 @@ Codex developed the detailed steps below at my request; specific experiment sett
 This expands LOCAL_DATASET_PLAN.md without replacing its six-step sequence.
 Creating this plan does not start training, change labels, or finalize hardware.
 
+> This is a historical system roadmap, not a current model/data status report.
+> The training status and immediate dataset priorities have changed. Start with
+> [the current handoff](CURRENT_HANDOFF.md), [local dataset plan](LOCAL_DATASET_PLAN.md),
+> and [training-pipeline record](TRAINING_PIPELINE.md).
+
 Update, 2026-09-29: I supplied a ten-class taxonomy and confirmed preparing its pipeline without training until a labeled local pilot is available.
 I keep this roadmap's original proposals below for context; my current label definitions and collection sequence are in [the annotation guide](PATHCLEAR_ANNOTATION_GUIDE.md) and [local dataset plan](LOCAL_DATASET_PLAN.md).
 I recorded the completed preparation checks in [the preparation report](PATHCLEAR_10CLASS_PREPARATION.md).

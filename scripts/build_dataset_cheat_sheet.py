@@ -26,7 +26,7 @@ styles = {
 c = canvas.Canvas(str(OUTPUT), pagesize=A4)
 c.setTitle('PathClear Dataset Collection Cheat Sheet')
 c.setAuthor('Sean')
-c.setSubject('Local collection examples, ten classes, and pilot annotation checks')
+c.setSubject('Local collection examples, eleven classes, and pilot annotation checks')
 
 
 def para(text, x, top, width, style='body'):
@@ -69,9 +69,9 @@ cards = [
      'I include near, middle-distance and farther objects, side views and partial occlusion.<br/><br/>'
      '<b>Example:</b> I record an approach to stairs, with the surrounding pavement and people still visible, rather than collect only stair close-ups.<br/><br/>'
      '<b>I check:</b> can I recognize object edges at the captured resolution? I retain context and avoid zooming in for every sample.'),
-    ('3. Cover all ten classes',
-     'I collect Road, Sidewalk, Person, Vehicle, Boundary, Obstacle, Vegetation, Stairs, Crosswalk and Uneven Pavement. Definitions are on page 2.<br/><br/>'
-     '<b>I check:</b> do I have multiple examples of each class across different places? I deliberately seek the last three, which the current model has not learned. Every image need not contain all ten.'),
+    ('3. Cover all eleven classes',
+     'I collect Road, Sidewalk, Person, Vehicle, Boundary, Obstacle, Vegetation, Stairs, Crosswalk, Uneven Pavement and Background. Background means visible sky and building facades, not arbitrary unlabeled pixels.<br/><br/>'
+     '<b>I check:</b> do I have multiple examples of each class across different places? I deliberately seek Stairs, Crosswalk and Uneven Pavement, which need local examples. Every image need not contain all eleven.'),
     ('4. Collect look-alike examples',
      'I include intact pavement beside damage, lane lines beside crossing paint, and shadows, paving joints, stains and wet patches.<br/><br/>'
      '<b>Example:</b> I collect both a real pothole and a dark shadow on intact pavement.<br/><br/>'
@@ -89,7 +89,7 @@ cards = [
      '<b>Example:</b> routes A/B train the model; separate route C validates it; separate route D is reserved for final testing. These letters are illustrative, not a required route count.<br/><br/>'
      '<b>I check:</b> no street scene appears across splits. I do not tune from final-test predictions.'),
     ('8. Review a small annotation pilot',
-     'I start with 20-30 diverse frames and annotate every identifiable pixel covered by the ten classes. I include normal scenes and examples of stairs, crossing paint and pavement damage.<br/><br/>'
+     'I start with 20-30 diverse frames and annotate every identifiable pixel covered by the eleven classes. I include normal scenes and examples of stairs, crossing paint and pavement damage.<br/><br/>'
      '<b>I check:</b> a second reviewer inspects some of the same masks. We resolve disagreements before expanding. I count class coverage across frames and routes; many adjacent frames are not independent examples.'),
 ]
 gap = 22
@@ -111,7 +111,7 @@ para('<b>Before leaving:</b> I play back a clip, check focus/exposure and confir
 footer(1)
 c.showPage()
 
-header('LABEL SHEET / 02', 'Ten classes and review checks',
+header('LABEL SHEET / 02', 'Eleven classes and review checks',
        'I label visible pixels, not hidden surfaces, movement, distance or estimated danger.<br/>'
        'One pixel gets one class. A person covering a crosswalk remains Person.')
 
@@ -120,12 +120,13 @@ rows = [
     ('1', 'Sidewalk', 'Pedestrian pavement, paved footpaths, curb ramps and visible curb edges. An unmarked road shoulder is not automatically Sidewalk.'),
     ('2', 'Person', 'People, including riders. I label the visible motorcycle or bicycle separately as Vehicle.'),
     ('3', 'Vehicle', 'Cars, jeepneys, buses, trucks, trains, motorcycles, bicycles and motorized or pedal tricycles. Parked vehicles use the same class.'),
-    ('4', 'Boundary', 'Walls, fences, gates and railings that form barriers. Building facades stay Ignore.'),
+    ('4', 'Boundary', 'Walls, fences, gates and railings that form barriers. Building facades are Background.'),
     ('5', 'Obstacle', 'Poles, signs/lights, bollards, cones, bins, boxes, loose debris and distinct freestanding stall structures. A more specific class takes priority.'),
     ('6', 'Vegetation', 'Trees, trunks, shrubs, grass and plants, even when they extend into the path.'),
     ('7', 'Stairs', 'Visible stair treads and risers, including an identifiable constructed step. Flat landings use their surface class; handrails are Boundary.'),
     ('8', 'Crosswalk', 'Visible paint belonging to a pedestrian crossing. Unpainted gaps remain Road. I do not fill the whole crossing zone.'),
     ('9', 'Uneven Pavement', 'Clearly broken, sunken, raised, missing or displaced paved surface, including visible pothole interiors. No guesses from shadows or texture.'),
+    ('10', 'Background', 'Visible sky and building facades, matching the Cityscapes remap. Not a catch-all for unknown pixels.'),
 ]
 data = [[Paragraph('<b>' + value + '</b>', styles['table']) for value in ('ID', 'Class', 'What I label / example')]]
 data += [[Paragraph(escape(value), styles['table']) for value in row] for row in rows]
@@ -142,7 +143,7 @@ _, th = t.wrap(W - 2 * M, H)
 table_top = H - 132
 t.drawOn(c, M, table_top - th)
 y = table_top - th - 12
-y = para('<b>255 = Ignore, not an eleventh class.</b> I use it for sky, building facades, unpaved terrain, '
+y = para('<b>255 = Ignore, not a class.</b> I use it for unpaved terrain, '
          'unsupported content and uncertain pixels. Open drains and animals are coverage gaps under the current rules; '
          'I record them rather than force them into a class.', M, y, W - 2 * M, 'small')
 y -= 17
@@ -153,7 +154,7 @@ checks = [
     'I review ambiguous cases together and keep unresolved pixels at 255.',
     '<b>Inspect overlays:</b> masks align with the original image, thin objects are included, and labels follow visible edges. '
     'I do not use bounding rectangles as segmentation masks.',
-    '<b>Check exports:</b> masks are original-size, single-channel 8-bit PNGs containing IDs 0-9 or 255. '
+    '<b>Check exports:</b> masks are original-size, single-channel 8-bit PNGs containing IDs 0-10 or 255. '
     'A colored preview or JPEG is not the training mask.',
     '<b>Check coverage and separation:</b> each split has useful examples of the classes being evaluated, '
     'with no repeated locations across splits. I expand collection where examples are missing.',
@@ -170,6 +171,6 @@ c.save()
 reader = PdfReader(OUTPUT)
 assert len(reader.pages) == 2
 text = '\n'.join(page.extract_text() for page in reader.pages)
-for term in ['Road', 'Sidewalk', 'Person', 'Vehicle', 'Boundary', 'Obstacle', 'Vegetation', 'Stairs', 'Crosswalk', 'Uneven Pavement', '20-30', '255']:
+for term in ['Road', 'Sidewalk', 'Person', 'Vehicle', 'Boundary', 'Obstacle', 'Vegetation', 'Stairs', 'Crosswalk', 'Uneven Pavement', 'Background', '20-30', '255']:
     assert term in text, term
-print(f'Created {OUTPUT}; 2 pages; all ten classes and pilot checks present.')
+print(f'Created {OUTPUT}; 2 pages; all eleven classes and pilot checks present.')

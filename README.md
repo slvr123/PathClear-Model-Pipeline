@@ -21,6 +21,12 @@ PathClear/
   run_wsl.sh                   Existing Linux TensorFlow environment launcher
 ```
 
+## Fast-SCNN research updates
+
+- [Manila v4 experiment record](docs/FAST_SCNN_EXPERIMENTS.md) compares the Cityscapes controls and V1–V5 using preliminary Manila labels.
+- [First 1,000 local images](docs/LOCAL_1K_PLAN.md) covers collection, camera preprocessing, mask review and the planned benchmark.
+- [Reproduce the archived experiment](experiments/manila_v4/README.md) explains the separate research scripts and private checkpoint restore.
+
 ## My first checks
 
 I run these commands from the repository root with the existing WSL environment:

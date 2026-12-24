@@ -36,6 +36,17 @@ This reads one batch and runs inference with random model weights; it does not e
 I keep checkpoints, generated bundles, and evaluation outputs local.
 No training is authorized by this repository preparation.
 
+## Pretrained Fast-SCNN on Manila v4
+
+The [Manila v4 research pipeline](../experiments/manila_v4/README.md) preserves the
+Cityscapes-only controls and records V1 through V5 separately. Run
+`python experiments/manila_v4/archive.py` to see the comparison. Private weights
+stay under `checkpoints/`. The 11-output candidates are separate from the ten-class
+application and do not change the reviewed-label training gate.
+
+See the [experiment results](FAST_SCNN_EXPERIMENTS.md) and
+[collection and evaluation plan](LOCAL_1K_PLAN.md) for the next round.
+
 ## Experimental TinyML/FOMO
 
 ```text
